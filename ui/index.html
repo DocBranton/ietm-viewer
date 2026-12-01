@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+AFRL / 711 HPW / RHW
+November 2026
+Distribution C: U.S. Government Agencies and their Contractors
+-->
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S1000D Viewer · From_KC46</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark">S1000D</span>
+      <span class="brand-sub" id="corpusName">From_KC46</span>
+    </a>
+    <div class="topstats" id="topStats"></div>
+  </header>
+
+  <div class="status-banner" id="statusBanner" hidden>
+    <div class="status-copy" id="statusCopy">Building corpus index…</div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Search title, DMC, path…">
+        <div class="search-hint" id="searchHint">Type at least 2 characters</div>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
+      <nav class="nav" id="sidebarNav">
+        <section class="nav-section">
+          <h2>Publications <span class="nav-count" id="pubCount"></span></h2>
+          <ul class="nav-list" id="publicationList"><li class="muted">Loading…</li></ul>
+        </section>
+        <section class="nav-section">
+          <h2>Chapters <span class="nav-count" id="chapterCount"></span></h2>
+          <ul class="nav-list chapters" id="chapterList"><li class="muted">Loading…</li></ul>
+          <ul class="nav-list"><li><a href="#/browse">Browse all data modules →</a></li></ul>
+        </section>
+      </nav>
+    </aside>
+
+    <main class="view" id="view">
+      <div class="loading">Loading viewer…</div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
