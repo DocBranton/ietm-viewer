@@ -1,0 +1,18 @@
+# Databricks Apps configuration for the S1000D IETM viewer.
+# Node server + cgmkit Python package for CGM→SVG conversion.
+# Pillow (requirements.txt) is required: cgmkit's interpreter decodes raster
+# cells inside CGMs, and the SVG backend embeds them as PNG data URIs.
+command:
+  - sh
+  - -c
+  - PORT=${DATABRICKS_APP_PORT} exec node server.js
+
+env:
+  - name: CORPUS_NAME
+    value: Sample
+  - name: CACHE_DIR
+    value: /tmp/ietm-cache
+
+health_check:
+  path: /api/status
+  timeout_seconds: 120
