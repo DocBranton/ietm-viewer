@@ -298,3 +298,49 @@ a:hover { text-decoration: underline; }
   .view { padding: 20px 16px 60px; }
   .topstats { display: none; }
 }
+
+/* TO Navigator / USAF visual workspace */
+:root{--bg:#071523;--panel:#102438;--panel-2:#17334b;--border:#29465d;--text:#e5eef7;--muted:#a1b6c9;--accent:#77c7f5;--accent-2:#a8ddff;--gold:#e9b854;--radius:8px}
+body{font-size:14px}
+.topbar{height:64px;background:#061321;padding:0 24px;gap:16px}
+.brand{align-items:center;gap:14px;flex-wrap:wrap}
+.service-wordmark{font-size:11px;letter-spacing:.16em;font-weight:800;border-right:1px solid var(--border);padding-right:15px;color:#fff}
+.brand-mark{font-size:22px;letter-spacing:.065em;color:#fff}
+.version,.prototype-label{font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.prototype-label{border:1px solid var(--border);padding:3px 7px;border-radius:4px}
+.navigator{position:sticky;top:64px;z-index:19;display:flex;align-items:center;gap:8px;padding:8px 24px;background:#0a1d30;border-bottom:1px solid var(--border);min-height:46px}
+.navigator a,.navigator button{display:block;padding:5px 14px;border:1px solid transparent;border-radius:5px;color:var(--text);font:inherit;background:transparent;cursor:pointer;text-decoration:none}
+.navigator a[aria-current="page"],.navigator a:hover,.navigator button:hover{border-color:#8a713d;background:#332e24;color:#ffda87}
+.nav-context{margin-left:auto;color:var(--muted);font-size:12px}
+.app{min-height:calc(100vh - 110px)}
+.sidebar{width:310px;flex-basis:310px;top:110px;max-height:calc(100vh - 110px);background:#0b1c2d}
+.workspace-label{font-size:11px;letter-spacing:.13em;font-weight:700;color:var(--gold);margin:0 0 14px}
+.view{max-width:none;padding:24px clamp(22px,2vw,48px) 60px}
+.hero{position:relative;border:1px solid #35536b;border-radius:10px;padding:28px 32px;margin-bottom:18px;background:linear-gradient(110deg,#142d46,#0b1b2a 72%);overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-90px;width:280px;height:360px;border:1px solid #47708b;transform:rotate(32deg);pointer-events:none;opacity:.3;box-shadow:20px 0 #153850,40px 0 #1d4660}
+.hero h1{font-size:clamp(25px,2vw,42px);position:relative;z-index:1}
+.hero p{margin-bottom:12px;position:relative;z-index:1}
+.hero .kicker{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.15em}
+.stat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.stat{background:linear-gradient(120deg,#142c42,#0d2032);border-left:3px solid #668ca8}
+.stat .value{color:#e9b854}
+.pub-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.pub-card{min-width:0;overflow-wrap:anywhere}
+.doc-head{border-bottom:1px solid var(--border);padding-bottom:14px}
+.doc-head h1{font-size:clamp(23px,1.5vw,32px)}
+.article{max-width:1800px;line-height:1.65}
+.article figure{background:#102438}
+.article .graphic img{cursor:zoom-in}
+.result-row{padding:12px 16px;background:#0d2032;margin-bottom:6px;border:1px solid var(--border);border-radius:6px}
+.source-credit{padding:10px 24px;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.figure-dialog{width:min(94vw,1800px);max-height:94vh;background:#0b1c2d;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:14px}
+.figure-dialog::backdrop{background:#000c}
+.figure-tools{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.figure-tools button{background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:5px;padding:8px 14px;cursor:pointer}
+.figure-tools .close-figure{margin-left:auto}
+.figure-stage{overflow:auto;max-height:76vh;background:#fff;text-align:center}
+.figure-stage img{display:block;width:100%;max-width:none;height:auto;margin:auto}
+@media(max-width:1000px){.navigator{position:static;flex-wrap:wrap;padding:8px 12px}.nav-context{display:none}.sidebar{top:64px;max-height:calc(100vh - 64px)}.topbar{padding:0 12px}.brand{gap:8px}.brand-mark{font-size:17px}.service-wordmark{font-size:9px}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.sidebar{position:static;max-height:none;width:auto}.view{padding:16px}.hero{padding:20px}.prototype-label{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
