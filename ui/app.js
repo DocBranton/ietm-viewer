@@ -305,9 +305,9 @@ function showHome() {
 
   setView(`
     <section class="hero">
-      <h1>S1000D technical publications</h1>
+      <div class="kicker">TECHNICAL INTELLIGENCE WORKSPACE</div><h1>Discover authoritative technical knowledge</h1>
       <p>Browse the <b>${esc(state.corpus)}</b> corpus by publication, ATA chapter, or search.
-      Data modules are rendered from their original XML; CGM engineering drawings are listed with download links.</p>
+      Explore source XML, publication relationships and technical illustrations. Search currently matches indexed metadata; verify applicability and revision against the authorized source.</p>
     </section>
     <div class="stat-grid">${cards}</div>
     <p style="margin:-10px 0 26px"><a href="#/browse">Browse all ${Number(stats.dataModules || 0).toLocaleString()} data modules →</a></p>
@@ -363,3 +363,51 @@ searchInput.addEventListener('keydown', (event) => {
 window.addEventListener('hashchange', () => { searchResults.innerHTML = ''; route(); });
 
 pollStatus();
+
+/* TO Navigator workspace enhancements */
+document.querySelector('#focusSearch').addEventListener('click', () => searchInput.focus());
+function updateNavigator() {
+  document.querySelectorAll('.navigator a').forEach(a => {
+    if (a.getAttribute('href') === (location.hash || '#/')) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('hashchange', updateNavigator);
+updateNavigator();
+const dialog = document.createElement('dialog');
+dialog.className = 'figure-dialog';
+dialog.setAttribute('aria-label', 'Technical illustration viewer');
+dialog.innerHTML = '<div class="figure-tools"><strong>Technical illustration</strong><button type="button" data-zoom="-25" aria-label="Zoom out">−</button><span class="zoom-value">100%</span><button type="button" data-zoom="25" aria-label="Zoom in">+</button><button type="button" data-reset>Fit</button><button type="button" class="close-figure">Close</button></div><div class="figure-stage"><img alt=""></div>';
+document.body.append(dialog);
+let figureZoom = 100;
+const figureImage = dialog.querySelector('img');
+function setFigureZoom(value) {
+  figureZoom = Math.max(50, Math.min(400, value));
+  figureImage.style.width = figureZoom + '%';
+  dialog.querySelector('.zoom-value').textContent = figureZoom + '%';
+}
+function openFigure(img) {
+  if (!img.complete || !img.naturalWidth) return;
+  figureImage.src = img.currentSrc || img.src;
+  figureImage.alt = img.alt || 'Source technical illustration';
+  setFigureZoom(100);
+  dialog.showModal();
+}
+view.addEventListener('click', event => {
+  const img = event.target.closest('.graphic img');
+  if (img && !img.closest('a')) openFigure(img);
+});
+view.addEventListener('keydown', event => {
+  if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.graphic img')) {
+    event.preventDefault(); openFigure(event.target);
+  }
+});
+new MutationObserver(() => {
+  view.querySelectorAll('.graphic img:not([tabindex])').forEach(img => {
+    if (!img.closest('a')) { img.tabIndex = 0; img.setAttribute('aria-label', (img.alt || 'Technical illustration') + ' — open viewer'); }
+  });
+}).observe(view, {childList:true, subtree:true});
+dialog.querySelectorAll('[data-zoom]').forEach(button => button.addEventListener('click', () => setFigureZoom(figureZoom + Number(button.dataset.zoom))));
+dialog.querySelector('[data-reset]').addEventListener('click', () => setFigureZoom(100));
+dialog.querySelector('.close-figure').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => figureImage.removeAttribute('src'));
